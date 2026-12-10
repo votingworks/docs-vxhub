@@ -30,7 +30,7 @@ Districts are the areas contests are held in, such as a county, a city, or a sch
 
 ### Precincts
 
-Precincts are where voters are assigned to vote. Assign each precinct to the districts it is in, so its ballots show those districts' contests. When parts of a precinct are in different districts, add a split for each part, with its own districts.
+Precincts are the geographic areas voters are grouped into. Assign each precinct to the districts it is in, so its ballots show those districts' contests. When parts of a precinct are in different districts, add a split for each part, with its own districts.
 
 The "Registered Voters" field is optional. Set it for every precinct and split, or for none.
 
@@ -90,7 +90,7 @@ To proof audio for ballot marking devices, VxHub exposes in-context audio contro
 
 <div><figure><img src="../.gitbook/assets/vxhub-precincts-audio.png" alt="The audio panel for a precinct's name" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-parties-audio.png" alt="The audio panel for a party's full name" width="375"><figcaption></figcaption></figure></div>
 
-We generate high-quality default audio clips using Google Cloud speech synthesis but allow overriding, by either entering in alternate text to submit to Google Cloud speech synthesis.
+We generate high-quality default audio clips using Google Cloud speech synthesis but allow overriding by entering alternate text to submit to Google Cloud speech synthesis.
 
 In the example below, we're using the alternate text method. In this case, the UI will display "Adam Cramer and Greg Vuocolo" but the BMD will read out "Adam Cramer and Greg Vwo-COE-low."
 
