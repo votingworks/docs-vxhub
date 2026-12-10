@@ -16,4 +16,4 @@ Users can be one of the following:
 
 Below is a sample login page. The exact login page that a user will see will depend on their jurisdiction/state's allowed authentication methods.
 
-<div align="center"><figure><img src=".gitbook/assets/02-login-page.png" alt="" width="563"><figcaption></figcaption></figure></div>
+<div align="center"><figure><img src=".gitbook/assets/02-login-page.png" alt="A sample login page with email address and password fields and a Continue button" width="563"><figcaption></figcaption></figure></div>
