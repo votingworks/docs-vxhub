@@ -6,9 +6,15 @@ VxHub can parse various state election file formats. Use the `Load Election` but
 
 <div><figure><img src="../.gitbook/assets/vxhub-elections-empty.png" alt="The Elections screen with no elections yet, showing the Create Election and Load Election buttons" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-elections-load-election.png" alt="The Load Election dialog with a Select Election File button" width="375"><figcaption></figcaption></figure></div>
 
+## From a Copy
+
+Use the copy button beside an election on the Elections screen to make an editable copy of it. If you have access to more than one jurisdiction, select the jurisdiction for the new election. An election loaded from a state election file can't be copied.
+
 ## From Scratch
 
 Use the `Create Election` button to create a new election from scratch.
+
+Enter the election in this order: districts, then precincts, each assigned to its districts, then polling places (depending on your state), then parties, then contests, each assigned to a district. VxHub creates the ballot styles itself once districts, precincts, and contests exist.
 
 ### Election Info
 
@@ -18,25 +24,35 @@ This screen allows you to view and edit basic election info. This includes the e
 
 ### Districts
 
-This screen allows you to view and edit districts.
+Districts are the areas contests are held in, such as a county, a city, or a school district. Enter every district that has a contest on the ballot.
 
 <div><figure><img src="../.gitbook/assets/vxhub-districts-editing.png" alt="The Districts screen in editing, with a text box and a delete button for each district" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-districts.png" alt="The Districts screen listing the districts, with an Edit Districts button" width="375"><figcaption></figcaption></figure></div>
 
 ### Precincts
 
-This screen allows you to view and edit precincts and precinct splits.
+Precincts are the geographic areas voters are grouped into. Assign each precinct to the districts it is in, so its ballots show those districts' contests. When parts of a precinct are in different districts, add a split for each part, with its own districts.
+
+The "Registered Voters" field is optional. Set it for every precinct and split, or for none.
 
 <div><figure><img src="../.gitbook/assets/vxhub-precincts-add-precinct.png" alt="The Add Precinct form with a name and a checkbox for each district" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-precincts-add-precinct-splits.png" alt="The Add Precinct form with two splits, each with its own name and districts" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-precincts-splits.png" alt="The Precincts screen showing a saved precinct with two splits" width="375"><figcaption></figcaption></figure></div>
 
+### Polling Places
+
+Depending on your state, the Polling Places screen lists where voting takes place and which precincts each location serves. Use the `Add Polling Place` button to add one: enter its name, select its type (Absentee Voting, Early Voting, or Election Day), and select the precincts it serves.
+
+Absentee polling places give centrally scanned ballots a location to be tabulated under. Depending on your state, every precinct must be covered by an absentee polling place before ballots can be finalized.
+
+<div><figure><img src="../.gitbook/assets/vxhub-polling-places.png" alt="The Polling Places screen listing the polling places by type, with a saved polling place's info and an Add Polling Place button" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-polling-places-add-polling-place.png" alt="The Add Polling Place form with a name, the Absentee Voting type, and every precinct selected" width="375"><figcaption></figcaption></figure></div>
+
 ### Parties
 
-This screen allows you to view and edit parties.
+Parties are used for candidates' party labels and, in a primary election, for each party's ballots. Enter each party's full name, short name, and abbreviation.
 
 <div><figure><img src="../.gitbook/assets/vxhub-parties-editing.png" alt="The Parties screen in editing, with a full name, short name, and abbreviation for each party" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-parties.png" alt="The Parties screen listing the parties, with an Edit Parties button" width="375"><figcaption></figcaption></figure></div>
 
 ### Contests
 
-This screen allows you to view and edit contests. This includes candidate contests and ballot measures.
+Contests are what voters vote on: candidate contests and ballot measures. Assign each contest to its district, and it appears on the ballots of every precinct in that district.
 
 _Candidate Contests_
 
@@ -74,7 +90,7 @@ To proof audio for ballot marking devices, VxHub exposes in-context audio contro
 
 <div><figure><img src="../.gitbook/assets/vxhub-precincts-audio.png" alt="The audio panel for a precinct's name" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-parties-audio.png" alt="The audio panel for a party's full name" width="375"><figcaption></figcaption></figure></div>
 
-We generate high-quality default audio clips using Google Cloud speech synthesis but allow overriding, by either entering in alternate text to submit to Google Cloud speech synthesis or uploading a custom audio file.
+We generate high-quality default audio clips using Google Cloud speech synthesis but allow overriding by entering alternate text to submit to Google Cloud speech synthesis.
 
 In the example below, we're using the alternate text method. In this case, the UI will display "Adam Cramer and Greg Vuocolo" but the BMD will read out "Adam Cramer and Greg Vwo-COE-low."
 
@@ -84,4 +100,12 @@ In the example below, we're using the alternate text method. In this case, the U
 
 Once ballot and audio proofing is complete, you can finalize your ballot. This will lock the UI down, preventing additional edits, and notify VotingWorks that your ballot is ready for review.
 
+Select `Finalize Ballots` on the Proof Ballots screen and confirm. The status changes from "Ballots Not Finalized" to "Ballots Finalized".
+
 <div><figure><img src="../.gitbook/assets/vxhub-proof-ballots-finalize-ballots.png" alt="The Finalize Ballots confirmation dialog" width="375"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/vxhub-proof-ballots-finalized.png" alt="The Proof Ballots screen showing Ballots Finalized" width="375"><figcaption></figcaption></figure></div>
+
+If ballots can't be finalized yet, the Proof Ballots screen says why in place of the `Finalize Ballots` button: VxHub hasn't created ballot styles yet, registered voter counts are set for only some precincts, or absentee polling places don't cover every precinct. Fix the data entry it names, then finalize.
+
+<figure><img src="../.gitbook/assets/vxhub-proof-ballots-finalize-blocked.png" alt="The Proof Ballots screen saying absentee polling places must cover every precinct" width="563"><figcaption></figcaption></figure>
+
+To make a change after finalizing, contact VotingWorks support.
